@@ -83,17 +83,19 @@ fun lang(
     region: LanguageRegion,
     vararg dialects: String,
 ): LanguageInfo {
-    val dialectList = if (dialects.isEmpty()) {
-        listOf(DialectInfo("$code-std", "Standard $name", "General"))
-    } else {
-        dialects.mapIndexed { idx, raw ->
-            val parts = raw.split("|", limit = 2)
-            val dName = parts[0].trim()
-            val note = parts.getOrNull(1)?.trim().orEmpty()
-            val slug = dName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(14)
-            DialectInfo("$code-${slug.ifEmpty { idx.toString() }}", dName, note)
-        }
+    val normalDialect = DialectInfo(
+        code = "$code-normal",
+        name = "Normal",
+        regionNote = "Standard $name",
+    )
+    val regionalDialects = dialects.mapIndexed { idx, raw ->
+        val parts = raw.split("|", limit = 2)
+        val dName = parts[0].trim()
+        val note = parts.getOrNull(1)?.trim().orEmpty()
+        val slug = dName.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').take(14)
+        DialectInfo("$code-${slug.ifEmpty { idx.toString() }}", dName, note)
     }
+    val dialectList = listOf(normalDialect) + regionalDialects
     return LanguageInfo(
         code = code,
         name = name,

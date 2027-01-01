@@ -74,7 +74,11 @@ class SampleTranslationAiRepository : TranslationAiRepository {
                 },
                 tone = tone,
                 nuanceNote = if (index == 9) {
-                    "Styled for $dialectName (${request.targetDialect.regionNote.ifBlank { request.targetLanguage.region.label }})"
+                    if (request.targetDialect.code.endsWith("-normal")) {
+                        "Neutral everyday ${request.targetLanguage.name}"
+                    } else {
+                        "Styled for $dialectName (${request.targetDialect.regionNote.ifBlank { request.targetLanguage.region.label }})"
+                    }
                 } else {
                     "$note · Sample preview"
                 },
