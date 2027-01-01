@@ -66,11 +66,17 @@ jobs:
             fi
           fi
 
-      - name: Verify Firebase config exists
+      - name: Restore & verify Firebase config
         shell: bash
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
+          if [ ! -f app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            echo "Restored app/google-services.json from GOOGLE_SERVICES_JSON secret."
+          fi
           if [ ! -f app/google-services.json ]; then
-            echo "::error::Missing app/google-services.json! Push app/google-services.json from AI Studio to GitHub before building."
+            echo "::error::Missing app/google-services.json! Add its contents as a GitHub Actions secret named GOOGLE_SERVICES_JSON (Repo Settings -> Secrets and variables -> Actions), OR upload app/google-services.json to the repo, OR download the APK directly from AI Studio."
             exit 1
           fi
 
