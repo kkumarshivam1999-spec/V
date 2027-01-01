@@ -50,8 +50,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.local.DialectlyDatabase
+import com.example.data.repository.FirebaseTranslationAiRepository
 import com.example.data.repository.HistoryRepository
-import com.example.data.repository.SampleTranslationAiRepository
+import com.example.util.configureAppCheck
 import com.example.ui.screens.IdiomModeScreen
 import com.example.ui.screens.LanguagesScreen
 import com.example.ui.screens.SavedScreen
@@ -65,11 +66,15 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Configure App Check with launch intent before any UI, ViewModels, or Firebase operations.
+        configureAppCheck(this, intent)
+
         enableEdgeToEdge()
 
         val db = DialectlyDatabase.getInstance(applicationContext)
         val historyRepository = HistoryRepository(db.translationRecordDao())
-        val aiRepository = SampleTranslationAiRepository()
+        val aiRepository = FirebaseTranslationAiRepository()
 
         setContent {
             DialectlyTheme {

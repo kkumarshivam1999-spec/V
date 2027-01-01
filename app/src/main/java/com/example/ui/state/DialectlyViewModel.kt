@@ -1,8 +1,11 @@
 package com.example.ui.state
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import com.example.data.catalog.LanguageCatalog
 import com.example.data.local.TranslationRecordEntity
 import com.example.data.model.DialectInfo
@@ -167,7 +170,13 @@ class DialectlyViewModel(
                     )
                 )
                 _translateState.value = TranslateUiState.Success(result = result, recordId = recordId)
+            } catch (e: TimeoutCancellationException) {
+                Log.e("DialectlyViewModel", "Translation timed out", e)
+                _translateState.value = TranslateUiState.Error("Translation timed out. Please try again.")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
+                Log.e("DialectlyViewModel", "Translation failed", e)
                 _translateState.value = TranslateUiState.Error(
                     e.localizedMessage ?: "Translation could not be completed."
                 )
@@ -213,7 +222,13 @@ class DialectlyViewModel(
                     )
                 )
                 _idiomState.value = IdiomUiState.Success(result = result, recordId = recordId)
+            } catch (e: TimeoutCancellationException) {
+                Log.e("DialectlyViewModel", "Idiom conversion timed out", e)
+                _idiomState.value = IdiomUiState.Error("Idiom conversion timed out. Please try again.")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
+                Log.e("DialectlyViewModel", "Idiom conversion failed", e)
                 _idiomState.value = IdiomUiState.Error(
                     e.localizedMessage ?: "Idiom conversion could not be completed."
                 )
