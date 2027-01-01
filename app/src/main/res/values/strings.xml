@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Dialectly</string>
+    <string name="nav_translate">Translate</string>
+    <string name="nav_idiom">Idiom Mode</string>
+    <string name="nav_languages">Languages</string>
+    <string name="nav_saved">Saved</string>
+
+    <string name="firebase_notice_title">Sample Preview Mode</string>
+    <string name="firebase_notice_body">Live AI translation requires Firebase AI Logic. Showing clearly labeled sample responses for now.</string>
+
+    <string name="action_translate">Translate</string>
+    <string name="action_convert_idiom">Convert to Idiom</string>
+    <string name="action_swap_languages">Swap languages</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_speak">Listen</string>
+    <string name="action_save">Save</string>
+    <string name="action_saved">Saved</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_delete">Delete</string>
+    <string name="copied_toast">Copied to clipboard</string>
+
+    <string name="input_hint">Type any sentence to translate…</string>
+    <string name="idiom_input_hint">Enter a normal sentence to turn into idioms…</string>
+    <string name="search_languages_hint">Search 300+ languages or dialects…</string>
+
+    <string name="alternatives_section_title">10 Natural Alternatives</string>
+    <string name="idiom_mode_label">Idiom &amp; Phrase Mode</string>
+    <string name="idiom_mode_subtitle">Transform plain speech into vivid cultural expressions</string>
+    <string name="idiom_result_heading">Idiom Expressions</string>
+    <string name="saved_empty_title">No saved phrases yet</string>
+    <string name="saved_empty_body">Star any translation or idiom conversion to keep it handy offline.</string>
+    <string name="history_empty_title">Start translating</string>
+    <string name="history_empty_body">Your recent translations will appear here automatically.</string>
+    <string name="languages_empty_title">No matching language</string>
+    <string name="languages_empty_body">Try searching by language name, native script, region, or dialect.</string>
+</resources>

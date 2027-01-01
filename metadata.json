@@ -1,0 +1,6 @@
+{
+  "name": "Dialectly",
+  "description": "Translate across 300+ languages and regional dialects with 10 natural alternatives and idiom phrase conversion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
