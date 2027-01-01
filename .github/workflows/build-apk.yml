@@ -79,6 +79,9 @@ jobs:
             echo "::error::Missing app/google-services.json! Add its contents as a GitHub Actions secret named GOOGLE_SERVICES_JSON (Repo Settings -> Secrets and variables -> Actions), OR upload app/google-services.json to the repo, OR download the APK directly from AI Studio."
             exit 1
           fi
+          if [ ! -f app/src/main/res/values/firebase_applet_config.xml ]; then
+            echo "::warning::app/src/main/res/values/firebase_applet_config.xml is missing — reCAPTCHA App Check attestation will be unavailable on physical phones."
+          fi
 
       - name: Build debug APK
         shell: bash
