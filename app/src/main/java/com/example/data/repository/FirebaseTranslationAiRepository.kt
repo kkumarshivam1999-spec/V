@@ -1,5 +1,6 @@
 package com.example.data.repository
 
+import android.content.Context
 import android.util.Log
 import com.example.data.model.AlternativeTranslation
 import com.example.data.model.IdiomConversionResult
@@ -7,6 +8,8 @@ import com.example.data.model.IdiomExpression
 import com.example.data.model.TranslationMode
 import com.example.data.model.TranslationResult
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
 import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.QuotaExceededException
@@ -64,8 +67,25 @@ Rules:
 3. Provide EXACTLY 10 genuinely unique idiomatic or figurative alternative rewrites spanning distinct tones with concise nuance notes. Never repeat the same phrasing.
 """
 
-class FirebaseTranslationAiRepository : TranslationAiRepository {
+class FirebaseTranslationAiRepository(
+    context: Context,
+) : TranslationAiRepository {
+    private val appContext = context.applicationContext
     override val isLiveAiEnabled: Boolean = true
+
+    private fun ensureFirebaseInitialized() {
+        if (FirebaseApp.getApps(appContext).isNotEmpty()) return
+        val app = FirebaseApp.initializeApp(appContext)
+        if (app != null) return
+        val options = FirebaseOptions.fromResource(appContext)
+        if (options != null) {
+            FirebaseApp.initializeApp(appContext, options)
+            return
+        }
+        throw IllegalStateException(
+            "Firebase config (app/google-services.json) is missing in this APK build. Download the APK directly from AI Studio or push app/google-services.json to GitHub and rebuild."
+        )
+    }
 
     private val alternativeSchema = Schema.obj(
         properties = mapOf(
@@ -175,6 +195,7 @@ class FirebaseTranslationAiRepository : TranslationAiRepository {
         fallback: GenerativeModel,
         prompt: String,
     ): String {
+        ensureFirebaseInitialized()
         suspend fun runStream(model: GenerativeModel): String {
             val buffer = StringBuilder()
             model.generateContentStream(prompt).collect { chunk ->

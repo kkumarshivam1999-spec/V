@@ -66,6 +66,14 @@ jobs:
             fi
           fi
 
+      - name: Verify Firebase config exists
+        shell: bash
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            echo "::error::Missing app/google-services.json! Push app/google-services.json from AI Studio to GitHub before building."
+            exit 1
+          fi
+
       - name: Build debug APK
         shell: bash
         run: |

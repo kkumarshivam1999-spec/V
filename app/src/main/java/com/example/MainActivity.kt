@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
 
         val db = DialectlyDatabase.getInstance(applicationContext)
         val historyRepository = HistoryRepository(db.translationRecordDao())
-        val aiRepository = FirebaseTranslationAiRepository()
+        val aiRepository = FirebaseTranslationAiRepository(applicationContext)
 
         setContent {
             DialectlyTheme {
